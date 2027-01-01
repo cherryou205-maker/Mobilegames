@@ -3,170 +3,458 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Funny Surprise 😂</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1,user-scalable=no">
+<title>REALITY X | 3D Gaming Hub</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#080d18;color:white;font-family:Arial,sans-serif;
+ overflow:hidden;touch-action:none
 }
-
-body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #141e30, #243b55);
-    overflow: hidden;
-    color: white;
+#app{height:100dvh;width:100vw;position:relative}
+header{
+ position:absolute;top:0;left:0;width:100%;z-index:5;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:15px;background:linear-gradient(#050914dd,transparent)
 }
-
-.container {
-    width: 90%;
-    max-width: 550px;
-    padding: 45px 25px;
-    text-align: center;
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 25px;
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(15px);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    animation: appear 1s ease;
+.logo{font-size:22px;font-weight:900;letter-spacing:2px}
+.logo span{color:#00e5ff}
+#status{font-size:12px;color:#9db6cb}
+#menu{
+ position:absolute;z-index:4;inset:65px 0 0;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(130deg,#091326ee,#101b30dd);
+ padding:18px;overflow:auto
 }
-
-h1 {
-    font-size: clamp(32px, 8vw, 55px);
-    margin-bottom: 15px;
-    background: linear-gradient(90deg, #ffcc70, #ff8177, #cf8bf3);
-    -webkit-background-clip: text;
-    color: transparent;
-    animation: glow 2s infinite alternate;
+.menu-inner{width:min(850px,100%);text-align:center}
+.menu-inner h1{font-size:clamp(32px,7vw,65px);margin-bottom:8px}
+.menu-inner h1 span{color:#00e5ff}
+.menu-inner p{color:#9eafc6;margin-bottom:25px}
+.games{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px
 }
-
-.emoji {
-    font-size: 85px;
-    display: inline-block;
-    animation: bounce 1.5s infinite;
-    margin: 15px 0;
+.game{
+ min-height:145px;text-align:left;padding:18px;border-radius:17px;
+ border:1px solid #334967;background:linear-gradient(135deg,#172842,#101827);
+ color:white;cursor:pointer;transition:.2s
 }
-
-.message {
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 1.5;
-    margin: 15px 0;
+.game:active{transform:scale(.97)}
+.game .emoji{font-size:35px}
+.game h2{font-size:18px;margin:9px 0 5px}
+.game p{font-size:12px;margin:0;color:#aebdd0}
+#scene{position:absolute;inset:0}
+canvas{display:block;width:100%;height:100%}
+#hud{
+ display:none;position:absolute;inset:65px 0 0;z-index:3;
+ pointer-events:none
 }
-
-.subtext {
-    color: #d1d5db;
-    font-size: 15px;
-    margin-bottom: 25px;
+#mission{
+ position:absolute;top:8px;left:12px;padding:10px 13px;
+ background:#071323c9;border:1px solid #3d5977;border-radius:10px;
+ font-size:12px;max-width:65%
 }
-
-button {
-    border: none;
-    padding: 14px 30px;
-    border-radius: 50px;
-    background: linear-gradient(90deg, #ff8177, #ffcc70);
-    color: #222;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
+#score{
+ position:absolute;right:12px;top:8px;padding:10px 13px;
+ background:#071323c9;border:1px solid #3d5977;border-radius:10px;
+ font-weight:bold;font-size:13px
 }
-
-button:hover {
-    transform: scale(1.1);
-    box-shadow: 0 0 25px #ff8177;
+#controls{
+ position:absolute;bottom:18px;left:0;right:0;
+ display:flex;justify-content:space-between;align-items:end;
+ padding:0 20px;pointer-events:none
 }
-
-#result {
-    margin-top: 25px;
-    font-size: 21px;
-    font-weight: bold;
-    color: #ffcc70;
-    min-height: 35px;
+.pad{display:grid;grid-template-columns:repeat(3,55px);grid-template-rows:repeat(2,55px);gap:5px;pointer-events:auto}
+.ctrl,.action{
+ border:1px solid #8baacb77;background:#12243bd9;color:white;
+ border-radius:13px;font-size:20px;font-weight:bold;
+ touch-action:none;user-select:none
 }
-
-.floating {
-    position: absolute;
-    font-size: 30px;
-    animation: float 6s linear infinite;
-    pointer-events: none;
+.ctrl:active,.action:active{background:#007f9c}
+.pad .up{grid-column:2;grid-row:1}
+.pad .left{grid-column:1;grid-row:2}
+.pad .down{grid-column:2;grid-row:2}
+.pad .right{grid-column:3;grid-row:2}
+.actions{display:flex;gap:9px;pointer-events:auto;align-items:end}
+.action{width:62px;height:62px;font-size:12px}
+#back{
+ position:absolute;right:12px;top:75px;z-index:8;
+ border:1px solid #6e8aa9;background:#0b1a2bd9;color:white;
+ padding:10px 14px;border-radius:10px;display:none
 }
-
-@keyframes bounce {
-    0%, 100% { transform: translateY(0) rotate(-8deg); }
-    50% { transform: translateY(-20px) rotate(8deg); }
+#message{
+ position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);
+ font-size:24px;font-weight:bold;text-shadow:0 3px 12px #000;
+ pointer-events:none;text-align:center;white-space:nowrap
 }
-
-@keyframes glow {
-    from { filter: drop-shadow(0 0 5px #ff8177); }
-    to { filter: drop-shadow(0 0 18px #cf8bf3); }
-}
-
-@keyframes appear {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes float {
-    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
-    20% { opacity: 1; }
-    100% { transform: translateY(-120px) rotate(360deg); opacity: 0; }
+@media(max-width:450px){
+ .game{min-height:130px;padding:13px}
+ .pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px)}
+ .action{width:54px;height:54px}
 }
 </style>
 </head>
-
 <body>
+<div id="app">
+<header>
+ <div class="logo">REALITY <span>X</span></div>
+ <div id="status">3D GAMING HUB</div>
+</header>
 
-<div class="floating" style="left:10%; animation-delay:0s;">😂</div>
-<div class="floating" style="left:30%; animation-delay:2s;">🤣</div>
-<div class="floating" style="left:70%; animation-delay:1s;">🤪</div>
-<div class="floating" style="left:90%; animation-delay:3s;">😂</div>
+<div id="scene"></div>
 
-<div class="container">
-
-    <div class="emoji">🖕</div>
-
-    <h1>mobiels games!</h1>
-
-    <div class="message">
-        read! 🤣
-    </div>
-
-    <p class="subtext">
-        all games <br>
- 
-    </p>
-
-    <button onclick="showMessage()">
-        Click Karo 😜
-    </button>
-
-    <div id="result"></div>
-
+<div id="menu">
+ <div class="menu-inner">
+  <h1>ENTER THE <span>REALITY</span></h1>
+  <p>Choose your world. Complete missions. Beat your records.</p>
+  <div class="games">
+   <button class="game" onclick="startGame('car')">
+    <div class="emoji">🏎️</div><h2>CAR SIMULATOR</h2>
+    <p>Drive through the city and collect checkpoints.</p>
+   </button>
+   <button class="game" onclick="startGame('bike')">
+    <div class="emoji">🏍️</div><h2>BIKE SIMULATOR</h2>
+    <p>Ride through the road and avoid obstacles.</p>
+   </button>
+   <button class="game" onclick="startGame('football')">
+    <div class="emoji">⚽</div><h2>FOOTBALL</h2>
+    <p>Control the player and shoot into the goal.</p>
+   </button>
+   <button class="game" onclick="startGame('world')">
+    <div class="emoji">🌆</div><h2>OPEN WORLD</h2>
+    <p>Explore a 3D city and find mission points.</p>
+   </button>
+  </div>
+ </div>
 </div>
 
+<button id="back" onclick="goMenu()">← MENU</button>
+
+<div id="hud">
+ <div id="mission">MISSION: Explore the area</div>
+ <div id="score">SCORE: 0</div>
+ <div id="controls">
+  <div class="pad">
+   <button class="ctrl up" data-key="up">▲</button>
+   <button class="ctrl left" data-key="left">◀</button>
+   <button class="ctrl down" data-key="down">▼</button>
+   <button class="ctrl right" data-key="right">▶</button>
+  </div>
+  <div class="actions">
+   <button class="action" id="action">ACTION</button>
+   <button class="action" id="boost">BOOST</button>
+  </div>
+ </div>
+</div>
+<div id="message"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-function showMessage() {
-    const messages = [
-        "gaand mara! 😂",
-        "loda lele! 🤣",
-        "maa chuda! 🤪",
-        "mume lele! 😂",
-        "chupa mar le! 🏆🤣"
-    ];
+const sceneBox=document.getElementById('scene');
+const menu=document.getElementById('menu');
+const hud=document.getElementById('hud');
+const scoreBox=document.getElementById('score');
+const missionBox=document.getElementById('mission');
+const message=document.getElementById('message');
 
-    const random = Math.floor(Math.random() * messages.length);
+let scene,camera,renderer,player,ball,clock;
+let mode='car',score=0,active=false;
+let objects=[],targets=[],obstacles=[];
+let keys={up:false,down:false,left:false,right:false};
+let velocity=0,rotation=0,actionCooldown=0;
+let lastTime=0,goalCount=0;
 
-    document.getElementById("result").innerText =
-        messages[random];
+const mat=(color,roughness=.8)=>new THREE.MeshStandardMaterial({color,roughness});
+const green=mat(0x39844a),road=mat(0x303943),white=mat(0xffffff);
+const blue=mat(0x1688e8),dark=mat(0x17202c),red=mat(0xe34435);
+
+function box(w,h,d,material,x,y,z){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+ m.position.set(x,y,z);scene.add(m);return m;
 }
+function sphere(r,material,x,y,z){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),material);
+ m.position.set(x,y,z);scene.add(m);return m;
+}
+function cylinder(r1,r2,h,material,x,y,z){
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,20),material);
+ m.position.set(x,y,z);scene.add(m);return m;
+}
+function addBuilding(x,z){
+ const h=5+Math.random()*12;
+ const b=box(5,h,5,mat([0x53677f,0x596b7b,0x384c65,0x806c5b][Math.floor(Math.random()*4)]),x,h/2,z);
+ for(let y=2;y<h;y+=2.5){
+  for(let xx=-1.5;xx<=1.5;xx+=1.5){
+   box(.45,.7,.04,mat(0x8ed5e8),x+xx,y,z-2.52);
+  }
+ }
+ objects.push(b);
+}
+function makeCar(){
+ const group=new THREE.Group();
+ const body=new THREE.Mesh(new THREE.BoxGeometry(2,0.8,3.6),red);
+ body.position.y=.85;group.add(body);
+ const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.55,.8,1.65),mat(0x243c51));
+ cabin.position.set(0,1.55,-.1);group.add(cabin);
+ for(let x of [-1,1])for(let z of [-1.15,1.15]){
+  const w=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.22,18),dark);
+  w.rotation.z=Math.PI/2;w.position.set(x,.45,z);group.add(w);
+ }
+ return group;
+}
+function makeBike(){
+ const g=new THREE.Group();
+ const frame=box(.5,.5,2,blue,0,0,0);
+ const wmat=mat(0x111111);
+ for(let z of [-.9,.9]){
+  const w=new THREE.Mesh(new THREE.TorusGeometry(.42,.12,10,20),wmat);
+  w.position.set(0,.42,z);g.add(w);
+ }
+ const seat=box(.65,.2,.7,dark,0,1,0);
+ const rider=sphere(.35,mat(0x222c40),0,1.6,-.1);
+ g.add(frame,seat,rider);return g;
+}
+function makePlayer(){
+ const g=new THREE.Group();
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.38,.8,4,8),blue);
+ torso.position.y=1.1;g.add(torso);
+ const head=sphere(.3,mat(0xe6b58d),0,1.9,0);g.add(head);
+ const legmat=mat(0x242b40);
+ for(let x of [-.2,.2]){
+  const leg=box(.2,.8,.22,legmat,x,.4,0);g.add(leg);
+ }
+ return g;
+}
+function ground(){
+ const g=box(250,.2,250,green,0,-.15,0);
+ g.receiveShadow=true;
+}
+function city(){
+ // Central roads
+ box(15,.12,200,road,0,0,0);
+ box(200,.12,15,road,0,.01,0);
+ for(let i=-90;i<=90;i+=10){
+  box(.18,.03,4,white,0,.09,i);
+  box(4,.03,.18,white,i,.09,0);
+ }
+ for(let x=-90;x<=90;x+=15){
+  for(let z=-90;z<=90;z+=15){
+   if(Math.abs(x)<12||Math.abs(z)<12)continue;
+   addBuilding(x,z);
+  }
+ }
+}
+function field(){
+ box(100,.12,65,green,0,0,0);
+ for(let x of [-50,50]){
+  box(.3,.1,65,white,x,.08,0);
+ }
+ for(let z of [-32.5,32.5]){
+  box(100,.1,.3,white,0,.08,z);
+ }
+ box(.2,.1,65,white,0,.08,0);
+ const circle=new THREE.Mesh(new THREE.RingGeometry(9.7,10,.1),white);
+ circle.rotation.x=-Math.PI/2;circle.position.y=.09;scene.add(circle);
+ for(let z of [-1,1]){
+  box(14,4,.5,white,0,2,z*32.5);
+  box(.5,4,7,white,-7,2,z*29);
+  box(.5,4,7,white,7,2,z*29);
+ }
+}
+function addCheckpoint(x,z){
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(2,.25,12,32),mat(0xffd34e));
+ ring.position.set(x,2.3,z);scene.add(ring);targets.push(ring);
+}
+function startGame(which){
+ mode=which;score=0;velocity=0;rotation=0;goalCount=0;
+ objects=[];targets=[];obstacles=[];
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(which==='football'?0x8cc9ee:0x91b9d1);
+ scene.fog=new THREE.Fog(scene.background,50,180);
+ camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,400);
+ renderer=new THREE.WebGLRenderer({antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.shadowMap.enabled=true;
+ sceneBox.innerHTML='';sceneBox.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x52634b,2));
+ const sun=new THREE.DirectionalLight(0xffffff,2);
+ sun.position.set(-30,50,30);sun.castShadow=true;scene.add(sun);
+ ground();
+ if(which==='car'||which==='world'){
+  city();
+  player=which==='car'?makeCar():makePlayer();
+  scene.add(player);player.position.set(0,0,0);
+  for(let i=0;i<7;i++)addCheckpoint((i%3-1)*25,(i+1)*-18);
+ }else if(which==='bike'){
+  box(14,.1,220,road,0,0,0);
+  for(let z=-100;z<110;z+=12){
+   box(.2,.03,4,white,0,.1,z);
+   addBuilding(17,z);addBuilding(-17,z);
+  }
+  player=makeBike();scene.add(player);player.position.set(0,0,0);
+  for(let i=0;i<8;i++){
+   const o=box(2,1.5,2,red,(Math.random()-.5)*8,0,-20-i*18);
+   obstacles.push(o);
+  }
+ }else{
+  field();player=makePlayer();scene.add(player);
+  player.position.set(0,0,15);
+  ball=sphere(.65,mat(0xffffff),0,.7,5);
+  ball.userData.velocity=new THREE.Vector3();
+ }
+ menu.style.display='none';hud.style.display='block';
+ document.getElementById('back').style.display='block';
+ document.getElementById('status').textContent=which.toUpperCase()+' MODE';
+ missionBox.textContent=which==='football'?'MISSION: Score 3 goals':which==='world'?'MISSION: Explore and reach checkpoints':'MISSION: Reach the glowing checkpoints';
+ document.getElementById('action').textContent=which==='football'?'SHOOT':which==='world'?'JUMP':'BRAKE';
+ document.getElementById('boost').textContent=which==='football'?'PASS':'BOOST';
+ camera.position.set(0,8,13);
+ camera.lookAt(0,0,0);
+ active=true;lastTime=performance.now();
+ requestAnimationFrame(loop);
+}
+function goMenu(){
+ active=false;
+ menu.style.display='flex';hud.style.display='none';
+ document.getElementById('back').style.display='none';
+ document.getElementById('status').textContent='3D GAMING HUB';
+ sceneBox.innerHTML='';message.textContent='';
+}
+function addScore(n){
+ score+=n;scoreBox.textContent='SCORE: '+score;
+}
+function updatePlayer(dt){
+ const speed=mode==='car'?15:mode==='bike'?19:mode==='football'?8:10;
+ let forward=(keys.up?1:0)-(keys.down?1:0);
+ let turn=(keys.left?1:0)-(keys.right?1:0);
+ if(mode==='car'||mode==='bike'){
+  velocity+=(forward*speed-velocity)*Math.min(1,dt*3);
+  if(keys.down&&velocity>0)velocity*=.96;
+  if(keys.down&&velocity<0)velocity-=dt*3;
+  rotation+=turn*dt*(mode==='car'?1.8:2.2)*(Math.abs(velocity)/speed+.2);
+  player.rotation.y=rotation;
+  const dir=new THREE.Vector3(Math.sin(rotation),0,Math.cos(rotation));
+  player.position.addScaledVector(dir,-velocity*dt);
+  player.position.x=Math.max(-95,Math.min(95,player.position.x));
+  player.position.z=Math.max(-95,Math.min(95,player.position.z));
+  if(keys.up&&keys.right)player.rotation.z=-.05;
+  else if(keys.up&&keys.left)player.rotation.z=.05;
+  else player.rotation.z*=.9;
+ }else{
+  const dir=new THREE.Vector3(turn,0,-forward);
+  if(dir.length()>0)dir.normalize();
+  player.position.addScaledVector(dir,speed*dt);
+  player.position.x=Math.max(-48,Math.min(48,player.position.x));
+  player.position.z=Math.max(-29,Math.min(29,player.position.z));
+  if(dir.length()>0)player.rotation.y=Math.atan2(dir.x,dir.z);
+ }
+}
+function updateCamera(){
+ if(mode==='football'){
+  camera.position.lerp(new THREE.Vector3(player.position.x,player.position.y+9,player.position.z+14),.08);
+  camera.lookAt(player.position.x,0,player.position.z);
+ }else{
+  const behind=new THREE.Vector3(Math.sin(player.rotation.y)*10,6,Math.cos(player.rotation.y)*10);
+  const desired=player.position.clone().add(behind);
+  desired.y+=2;
+  camera.position.lerp(desired,.08);
+  camera.lookAt(player.position.x,1,player.position.z);
+ }
+}
+function action(){
+ if(!active)return;
+ if(mode==='football'){
+  const direction=new THREE.Vector3(Math.sin(player.rotation.y),0,Math.cos(player.rotation.y));
+  ball.userData.velocity.addScaledVector(direction,keys.up?17:12);
+  ball.userData.velocity.y+=3;
+ }else if(mode==='world'){
+  player.position.y=1.5;
+  setTimeout(()=>{if(player)player.position.y=0},500);
+ }else{
+  velocity*=.3;
+ }
+}
+function boost(){
+ if(mode==='football'){
+  const dir=new THREE.Vector3(Math.sin(player.rotation.y),0,Math.cos(player.rotation.y));
+  ball.userData.velocity.addScaledVector(dir,7);
+ }else velocity=Math.max(velocity,0)+12;
+}
+function loop(now){
+ if(!active)return;
+ const dt=Math.min((now-lastTime)/1000,.05);lastTime=now;
+ actionCooldown=Math.max(0,actionCooldown-dt);
+ updatePlayer(dt);
+ if(mode==='football'){
+  const v=ball.userData.velocity;
+  ball.position.addScaledVector(v,dt);
+  v.multiplyScalar(.985);
+  if(ball.position.y>.65)v.y-=9.8*dt;
+  if(ball.position.y<.65){ball.position.y=.65;v.y=Math.abs(v.y)*.55;}
+  const dist=ball.position.distanceTo(player.position);
+  if(dist<2.2&&keys.up){
+   v.z-=12*dt;
+  }
+  if(Math.abs(ball.position.x)<7&&ball.position.z<-30&&Math.abs(ball.position.y)<4){
+   addScore(100);goalCount++;
+   ball.position.set(0,.7,5);
+   v.set(0,0,0);
+   missionBox.textContent='GOALS: '+goalCount+'/3';
+   if(goalCount>=3)missionBox.textContent='MISSION COMPLETE! 🎉';
+  }
+  if(ball.position.z>38||Math.abs(ball.position.x)>48){
+   ball.position.set(0,.7,5);v.set(0,0,0);
+  }
+ }
+ targets.forEach(t=>{
+  t.rotation.y+=dt*1.5;
+  if(player.position.distanceTo(t.position)<3){
+   scene.remove(t);targets=targets.filter(a=>a!==t);
+   addScore(50);
+   missionBox.textContent='CHECKPOINT CLEARED! '+targets.length+' LEFT';
+   if(targets.length===0)missionBox.textContent='MISSION COMPLETE! 🎉';
+  }
+ });
+ obstacles.forEach(o=>{
+  if(player.position.distanceTo(o.position)<2.2){
+   velocity*=.3;missionBox.textContent='OBSTACLE! Avoid the blocks.';
+  }
+ });
+ if(mode==='bike'){
+  obstacles.forEach(o=>{o.position.z+=dt*4;if(o.position.z>10)o.position.z=-120;});
+ }
+ updateCamera();
+ renderer.render(scene,camera);
+ requestAnimationFrame(loop);
+}
+document.querySelectorAll('.ctrl').forEach(btn=>{
+ const k=btn.dataset.key;
+ const down=e=>{e.preventDefault();keys[k]=true};
+ const up=e=>{e.preventDefault();keys[k]=false};
+ btn.addEventListener('pointerdown',down);
+ btn.addEventListener('pointerup',up);
+ btn.addEventListener('pointerleave',up);
+ btn.addEventListener('pointercancel',up);
+});
+document.getElementById('action').addEventListener('pointerdown',e=>{e.preventDefault();action()});
+document.getElementById('boost').addEventListener('pointerdown',e=>{e.preventDefault();boost()});
+window.addEventListener('keydown',e=>{
+ const map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
+ if(map[e.key])keys[map[e.key]]=true;
+ if(e.code==='Space')action();
+});
+window.addEventListener('keyup',e=>{
+ const map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
+ if(map[e.key])keys[map[e.key]]=false;
+});
+window.addEventListener('blur',()=>{Object.keys(keys).forEach(k=>keys[k]=false)});
+window.addEventListener('resize',()=>{
+ if(!renderer)return;
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
 </script>
-
 </body>
 </html>
